@@ -1,2 +1,2 @@
 # CommentCraft
-AI-powered tool to generate contextual comments from images and descriptions
+一个由AI驱动的工具，可以根据图片和描述生成具有上下文相关性的评论
