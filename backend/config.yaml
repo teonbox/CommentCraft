@@ -1,0 +1,43 @@
+# Server Configuration
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+
+# Database Configuration
+database:
+  path: "data/commentcraft.db"
+
+# Session Configuration
+session:
+  secret_key: "your-secret-key-change-in-production"
+  algorithm: "HS256"
+  access_token_expire_minutes: 10080  # 1 week = 7 days * 24 hours * 60 minutes
+
+# File Upload Configuration
+upload:
+  max_images_per_session: 20
+  max_image_size_mb: 5
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".gif", ".webp"]
+  storage_path: "data/uploads"
+
+# Session Cleanup Configuration
+cleanup:
+  interval_minutes: 10  # Run cleanup every 10 minutes
+  expiry_days: 7  # Delete sessions older than 7 days
+
+# AWS Bedrock Configuration
+aws:
+  # Use Cross Region Inference profile for Claude 4.5 Sonnet
+  model_id: "us.anthropic.claude-sonnet-4-5-v2:0"  # Cross-region inference profile
+  region: "us-east-1"  # Source region for cross-region inference
+  max_tokens: 4096
+  temperature: 0.7
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+  max_bytes: 10485760  # 10 MB
+  backup_count: 5
